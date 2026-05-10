@@ -36,7 +36,7 @@ const destinations = [
   },
   {
     name: "Belgique",
-    image: "https://images.unsplash.com/photo-1550504505-1a221f7dbbe0?q=80&w=1000&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1534068305886-df414cd918ce?q=80&w=1000&auto=format&fit=crop",
     description: "Un hub européen dynamique avec des universités prestigieuses et un coût de la vie abordable.",
     features: ["Au cœur de l'Europe", "Frais de scolarité abordables", "Multiculturel"],
     procedure: [
@@ -118,7 +118,7 @@ export function Destinations() {
                   {dest.name}
                 </h3>
                 
-                <div className="opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                <div className="opacity-100 translate-y-0 md:opacity-0 md:translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 md:delay-100">
                   <p className="text-white/80 mb-5 max-w-md line-clamp-2 text-sm leading-relaxed font-light">
                     {dest.description}
                   </p>
