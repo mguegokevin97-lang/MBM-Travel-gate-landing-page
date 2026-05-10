@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Plane, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { name: "Accueil", href: "#hero" },
@@ -68,15 +69,18 @@ export function Header() {
             ))}
           </ul>
           <div className="flex items-center gap-4">
-            <Button
-              variant="outline"
-              className={`rounded-full border-brand-glacier text-brand-glacier hover:bg-brand-glacier hover:text-white ${
-                !isScrolled && "bg-transparent text-white border-white/30 hover:border-white hover:bg-white/10"
-              }`}
+            <a
+              href="tel:+33758440092"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                `rounded-full border-brand-glacier text-brand-glacier hover:bg-brand-glacier hover:text-white ${
+                  !isScrolled ? "bg-transparent text-white border-white/30 hover:border-white hover:bg-white/10" : ""
+                }`
+              )}
             >
               <Phone className="w-4 h-4 mr-2" />
               Réserver un appel
-            </Button>
+            </a>
           </div>
         </nav>
 
@@ -120,10 +124,10 @@ export function Header() {
               ))}
             </ul>
             <div className="mt-auto flex flex-col gap-4">
-              <Button className="w-full rounded-full bg-brand-glacier text-white h-14 text-lg">
+              <a href="tel:+33758440092" className={cn(buttonVariants(), "w-full rounded-full bg-brand-glacier text-white h-14 text-lg")}>
                 <Phone className="w-5 h-5 mr-2" />
                 Réserver un appel
-              </Button>
+              </a>
             </div>
           </motion.div>
         )}

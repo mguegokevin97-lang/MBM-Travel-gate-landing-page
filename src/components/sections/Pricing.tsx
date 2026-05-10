@@ -119,7 +119,7 @@ export function Pricing() {
                 
                 <CardFooter className={`${plan.popular ? 'pb-10 pt-6' : 'pb-8 pt-4'}`}>
                   <a
-                    href="https://wa.me/221771234567"
+                    href="https://wa.me/33758440092"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(

@@ -89,7 +89,7 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6"
           >
             <a
-              href="https://wa.me/221771234567"
+              href="https://wa.me/33758440092"
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
