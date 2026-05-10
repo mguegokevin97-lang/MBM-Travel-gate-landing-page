@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Check, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 const pricingPlans = [
   {
@@ -117,19 +118,21 @@ export function Pricing() {
                 </CardContent>
                 
                 <CardFooter className={`${plan.popular ? 'pb-10 pt-6' : 'pb-8 pt-4'}`}>
-                  <Button 
-                    asChild
-                    className={`w-full h-14 rounded-full font-bold text-base transition-all duration-300 hover:-translate-y-1 ${
-                      plan.popular 
-                        ? 'bg-brand-or hover:bg-brand-or/90 text-brand-nuit shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(212,175,55,0.6)]' 
-                        : 'bg-white hover:bg-gray-50 text-brand-nuit border border-gray-200 shadow-sm hover:shadow-md'
-                    }`}
-                    variant={plan.buttonVariant}
+                  <a
+                    href="https://wa.me/221771234567"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonVariants({ variant: plan.buttonVariant }),
+                      `w-full h-14 rounded-full font-bold text-base transition-all duration-300 hover:-translate-y-1 ${
+                        plan.popular 
+                          ? 'bg-brand-or hover:bg-brand-or/90 text-brand-nuit shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(212,175,55,0.6)]' 
+                          : 'bg-white hover:bg-gray-50 text-brand-nuit border border-gray-200 shadow-sm hover:shadow-md'
+                      }`
+                    )}
                   >
-                    <a href="https://wa.me/221771234567" target="_blank" rel="noopener noreferrer">
-                      Obtenir un devis via WhatsApp
-                    </a>
-                  </Button>
+                    Obtenir un devis via WhatsApp
+                  </a>
                 </CardFooter>
               </Card>
             </motion.div>

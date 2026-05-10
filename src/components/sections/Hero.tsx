@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Phone, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function Hero() {
   const containerRef = useRef(null);
@@ -16,7 +17,7 @@ export function Hero() {
   const yContent = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const opacityContent = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-  const customEase = [0.16, 1, 0.3, 1]; // Apple-like smooth ease out
+  const customEase: [number, number, number, number] = [0.16, 1, 0.3, 1]; // Apple-like smooth ease out
 
   const textVariants = {
     hidden: { opacity: 0, y: 40 },
@@ -87,27 +88,28 @@ export function Hero() {
             variants={textVariants}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6"
           >
-            <Button
-              asChild
-              size="lg"
-              className="w-full sm:w-auto h-14 px-8 bg-brand-or hover:bg-brand-or/90 text-brand-nuit font-bold text-base rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_40px_rgba(212,175,55,0.4)] hover:-translate-y-1 group"
+            <a
+              href="https://wa.me/221771234567"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "w-full sm:w-auto h-14 px-8 bg-brand-or hover:bg-brand-or/90 text-brand-nuit font-bold text-base rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_40px_rgba(212,175,55,0.4)] hover:-translate-y-1 group"
+              )}
             >
-              <a href="https://wa.me/221771234567" target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
-                Nous contacter via WhatsApp
-              </a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto h-14 px-8 bg-transparent text-white border-white/20 hover:bg-white/10 hover:border-white/40 hover:text-white font-semibold text-base rounded-full transition-all duration-300 hover:-translate-y-1 group"
+              <MessageCircle className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform duration-300" />
+              Nous contacter via WhatsApp
+            </a>
+            <a
+              href="#services"
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                "w-full sm:w-auto h-14 px-8 bg-transparent text-white border-white/20 hover:bg-white/10 hover:border-white/40 hover:text-white font-semibold text-base rounded-full transition-all duration-300 hover:-translate-y-1 group"
+              )}
             >
-              <a href="#services">
-                <Phone className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform duration-300" />
-                Découvrir nos services
-              </a>
-            </Button>
+              <Phone className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform duration-300" />
+              Découvrir nos services
+            </a>
           </motion.div>
 
           {/* Stats/Badges */}

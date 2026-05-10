@@ -40,7 +40,7 @@ export function Destinations() {
     offset: ["start end", "end start"]
   });
 
-  const customEase = [0.16, 1, 0.3, 1];
+  const customEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
   return (
     <section ref={containerRef} id="destinations" className="py-24 bg-gray-50 dark:bg-brand-onyx overflow-hidden">
